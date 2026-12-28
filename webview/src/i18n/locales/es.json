@@ -36,6 +36,16 @@
     "status": {
       "name": "Modelo en la barra de estado"
     },
+    "selectionToolbar": {
+      "name": "Mostrar la barra de herramientas al seleccionar código",
+      "hint": "Solo para el proyecto actual",
+      "keywords": "barra flotante acciones rápidas selección editor",
+      "off": "El código seleccionado sigue resaltado sin mostrar la barra.",
+      "on": "Selecciona código para enviar una referencia o hacer una pregunta a CC GUI.",
+      "note": "Este ajuste se sincroniza con la misma opción del menú de la ventana de herramientas de CC GUI.",
+      "send": "Enviar a CC GUI",
+      "ask": "Preguntar a CC GUI"
+    },
     "wall": {
       "name": "Usar fondo del IDE"
     },

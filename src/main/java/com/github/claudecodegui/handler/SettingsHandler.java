@@ -5,12 +5,14 @@ import com.github.claudecodegui.handler.core.HandlerContext;
 import com.github.claudecodegui.handler.provider.ModelProviderHandler;
 
 import com.github.claudecodegui.usage.UsageHandler;
+import com.github.claudecodegui.ui.editor.SelectionFloatingToolbarController;
 import com.github.claudecodegui.util.LanguageConfigService;
 import com.github.claudecodegui.util.ThemeConfigService;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.intellij.openapi.application.ApplicationManager;
 import com.intellij.openapi.diagnostic.Logger;
+import com.intellij.util.messages.MessageBusConnection;
 
 /**
  * Settings and usage statistics message handler.
@@ -34,6 +36,7 @@ public class SettingsHandler extends BaseMessageHandler {
     // Kept so it can be cleanly unregistered when the owning window is disposed,
     // preventing notifications to disposed webviews (issue #1586).
     private ThemeConfigService.RegisteredCallback themeCallbackHandle;
+    private MessageBusConnection toolbarConnection;
     private final CodexSubscriptionQuotaHandler codexSubscriptionQuotaHandler;
     private UsageHandler usageHandler;
     private final DshPresetHandler dshPresetHandler;
@@ -95,6 +98,8 @@ public class SettingsHandler extends BaseMessageHandler {
         "set_session_git_repository_matching_enabled",
         "get_status_bar_widget_enabled",
         "set_status_bar_widget_enabled",
+        "get_selection_toolbar_enabled",
+        "set_selection_toolbar_enabled",
 
         "get_task_completion_notification_enabled",
         "set_task_completion_notification_enabled",
@@ -146,6 +151,11 @@ public class SettingsHandler extends BaseMessageHandler {
         this.dshPresetHandler = new DshPresetHandler(context);
         // Register theme change listener to automatically notify frontend when IDE theme changes
         registerThemeChangeListener();
+        if (context.getProject() != null && !context.getProject().isDisposed()) {
+            toolbarConnection = context.getProject().getMessageBus().connect();
+            toolbarConnection.subscribe(SelectionFloatingToolbarController.ENABLED_CHANGED,
+                    projectConfigHandler::handleGetSelectionToolbarEnabled);
+        }
     }
 
     /**
@@ -167,6 +177,10 @@ public class SettingsHandler extends BaseMessageHandler {
      * Should be called when the owning ClaudeChatWindow is disposed.
      */
     public synchronized void dispose() {
+        if (toolbarConnection != null) {
+            toolbarConnection.disconnect();
+            toolbarConnection = null;
+        }
         if (usageHandler != null) {
             usageHandler.dispose();
         }

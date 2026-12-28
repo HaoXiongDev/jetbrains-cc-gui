@@ -11,7 +11,12 @@ test.beforeEach(async ({ page }, info) => {
     localStorage.setItem('language', 'zh');
     localStorage.setItem('lastSeenChangelogVersion', version);
     localStorage.setItem('theme', 'dark');
+    let toolbarEnabled = false;
     window.sendToJava = message => {
+      if (message === 'get_selection_toolbar_enabled:' || message.startsWith('set_selection_toolbar_enabled:')) {
+        if (message.startsWith('set_')) toolbarEnabled = message === 'set_selection_toolbar_enabled:true';
+        queueMicrotask(() => window.updateSelectionToolbarEnabled?.(String(toolbarEnabled)));
+      }
       if (message.startsWith('get_hooks:')) {
         const { requestId } = JSON.parse(message.slice('get_hooks:'.length));
         queueMicrotask(() => window.updateHooks?.(JSON.stringify({
@@ -58,6 +63,41 @@ test('settings opens on Appearance', async ({ page }) => {
   await openSettings(page, 400);
   await expect(page.locator('[data-basic-tab=appearance]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByText(zh.settings.basic.theme.label, { exact: true })).toBeVisible();
+});
+
+test('the project selection toolbar follows the IDE menu and can be switched from search', async ({ page }) => {
+  await openBehavior(page, 360);
+  const row = page.locator('[data-setting=status] + [data-setting=selectionToolbar]');
+  const toggle = page.getByRole('checkbox', { name: zh.preview.selectionToolbar.name });
+  await expect(row).toContainText(zh.preview.selectionToolbar.hint);
+  await expect(toggle).toBeEnabled();
+  await expect(toggle).not.toBeChecked();
+  await toggle.click();
+  await expect(toggle).toBeChecked();
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('bridgeWrites')))
+    .toContain('set_selection_toolbar_enabled:true');
+
+  const writes = await page.evaluate(() => sessionStorage.getItem('bridgeWrites'));
+  await page.evaluate(() => window.updateSelectionToolbarEnabled?.('false'));
+  await expect(toggle).not.toBeChecked();
+  await page.evaluate(() => window.updateSelectionToolbarEnabled?.('true'));
+  await expect(toggle).toBeChecked();
+  await row.locator('[data-preview]').click();
+  const dialog = page.locator('dialog[data-sample=selectionToolbar]');
+  const ask = dialog.getByText(zh.preview.selectionToolbar.ask, { exact: true });
+  await expect(ask).toBeVisible();
+  await dialog.locator('.sp-tabs button').first().click();
+  await expect(ask).toBeHidden();
+  await page.keyboard.press('Escape');
+  expect(await page.evaluate(() => sessionStorage.getItem('bridgeWrites'))).toEqual(writes);
+
+  await page.keyboard.press('Control+k');
+  await page.getByRole('searchbox').fill('悬浮工具栏');
+  await expect(toggle).toBeChecked();
+  await toggle.click();
+  await expect(toggle).not.toBeChecked();
+  await page.getByRole('button', { name: zh.chat.search.close, exact: true }).click();
+  await expect(row.locator('input')).not.toBeChecked();
 });
 
 test('the cross closes both empty and populated searches and restores the current tab', async ({ page }) => {

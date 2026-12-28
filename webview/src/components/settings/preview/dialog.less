@@ -259,6 +259,22 @@ dialog.sp-dialog {
     input { background: none; border: none; padding: 0; max-width: 100%; color: var(--sp-text); }
   }
   .sp-code { font: 12px/1.8 ui-monospace, monospace; padding: 7px 10px; background: var(--sp-bar); border-radius: 5px; }
+  .sp-code mark { background: var(--sp-active); color: var(--sp-text); }
+  .sp-selection-tools {
+    justify-self: center;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 12px;
+    margin-top: -22px;
+    padding: 6px 9px;
+    background: var(--sp-layer);
+    border: 1px solid var(--sp-line);
+    border-radius: 6px;
+    box-shadow: 0 3px 8px rgba(0,0,0,.16);
+    font-size: 12px;
+    span { display: inline-flex; align-items: center; gap: 5px; }
+  }
   .sp-border { font-size: 12px; border-top: 1px solid var(--border-secondary); padding-top: 10px; color: var(--sp-sub); }
   .sp-wall { background: linear-gradient(138deg,#1b264f 30%,#516299 30% 53%,#4b437b 53% 74%,#383963 74%); color: white; }
   .sp-red { color: #f498a1; [data-theme='light'] & { color: #ae2e46; } }

@@ -56,6 +56,7 @@ public class SettingsHandlerRoutingTest {
             "get_commit_generation_enabled", "set_commit_generation_enabled",
             "get_session_git_repository_matching_enabled", "set_session_git_repository_matching_enabled",
             "get_status_bar_widget_enabled", "set_status_bar_widget_enabled",
+            "get_selection_toolbar_enabled", "set_selection_toolbar_enabled",
             "get_task_completion_notification_enabled", "set_task_completion_notification_enabled",
             "get_ask_user_question_notification_enabled", "set_ask_user_question_notification_enabled",
             "get_system_notification_only_when_unfocused", "set_system_notification_only_when_unfocused",
@@ -135,7 +136,7 @@ public class SettingsHandlerRoutingTest {
 
     @Test
     public void preservesDeclaredOrderAndTheTwoDispatchOnlyCommands() {
-        assertEquals(87, DECLARED.size());
+        assertEquals(89, DECLARED.size());
         assertEquals(DECLARED, Arrays.asList(handler.getSupportedTypes()));
         var dispatcher = new MessageDispatcher();
         dispatcher.registerHandler(handler);
@@ -153,7 +154,7 @@ public class SettingsHandlerRoutingTest {
         types.removeAll(SPECIAL_ROUTES);
         types.add("get_ai_title_generation_enabled");
         types.add("set_ai_title_generation_enabled");
-        assertEquals(82, types.size());
+        assertEquals(84, types.size());
         for (String type : types) {
             for (String content : new String[] { "  {\"requestId\":\"a:b\"}\n", null }) {
                 expectedContent = content;
@@ -322,6 +323,8 @@ public class SettingsHandlerRoutingTest {
             @Override public void handleSetSessionGitRepositoryMatchingEnabled(String value) { received("set_session_git_repository_matching_enabled", value); }
             @Override public void handleGetStatusBarWidgetEnabled() { received("get_status_bar_widget_enabled"); }
             @Override public void handleSetStatusBarWidgetEnabled(String value) { received("set_status_bar_widget_enabled", value); }
+            @Override public void handleGetSelectionToolbarEnabled() { received("get_selection_toolbar_enabled"); }
+            @Override public void handleSetSelectionToolbarEnabled(String value) { received("set_selection_toolbar_enabled", value); }
             @Override public void handleGetTaskCompletionNotificationEnabled() { received("get_task_completion_notification_enabled"); }
             @Override public void handleSetTaskCompletionNotificationEnabled(String value) { received("set_task_completion_notification_enabled", value); }
             @Override public void handleGetAskUserQuestionNotificationEnabled() { received("get_ask_user_question_notification_enabled"); }

@@ -36,6 +36,16 @@
     "status": {
       "name": "Modèle dans la barre d’état"
     },
+    "selectionToolbar": {
+      "name": "Afficher la barre d’outils lors de la sélection de code",
+      "hint": "Projet actuel uniquement",
+      "keywords": "barre flottante actions rapides sélection éditeur",
+      "off": "Le code sélectionné reste en surbrillance sans barre d’outils.",
+      "on": "Sélectionnez du code pour envoyer une référence ou poser une question à CC GUI.",
+      "note": "Ce réglage est synchronisé avec la même option du menu de la fenêtre d’outils CC GUI.",
+      "send": "Envoyer à CC GUI",
+      "ask": "Demander à CC GUI"
+    },
     "wall": {
       "name": "Utiliser le fond de l’IDE"
     },

@@ -117,6 +117,7 @@ export const titles: Record<PreviewId, KubaiIconComponent> = {
   confirm: MessageSquarePlusIcon,
   wall: ImageIcon,
   status: PanelBottomIcon,
+  selectionToolbar: TextCursorInputIcon,
   ask: BellIcon,
   done: BellIcon,
   focus: BellIcon,

@@ -6,6 +6,7 @@ import com.github.claudecodegui.skill.OmpSlashCommandService;
 import com.github.claudecodegui.skill.SlashCommandRegistry;
 import com.github.claudecodegui.i18n.ClaudeCodeGuiBundle;
 import com.github.claudecodegui.settings.CodemossSettingsService;
+import com.github.claudecodegui.ui.editor.SelectionFloatingToolbarController;
 import com.github.claudecodegui.action.SendShortcutSync;
 import com.github.claudecodegui.util.FontConfigService;
 import com.github.claudecodegui.util.ThemeConfigService;
@@ -1072,6 +1073,32 @@ public class ProjectConfigHandler {
             settingsService::setStatusBarWidgetEnabled,
             "window.updateStatusBarWidgetEnabled",
             "Failed to save status bar config");
+    }
+
+    public void handleGetSelectionToolbarEnabled() {
+        syncSelectionToolbar(null);
+    }
+
+    public void handleSetSelectionToolbarEnabled(String content) {
+        if ("true".equals(content) || "false".equals(content)) {
+            syncSelectionToolbar(Boolean.valueOf(content));
+        }
+    }
+
+    // The controller owns the project preference and dismisses editor popups on the EDT.
+    private void syncSelectionToolbar(Boolean choice) {
+        uiDispatcher.accept(() -> {
+            var project = context.getProject();
+            if (context.isDisposed() || project.isDisposed()) {
+                return;
+            }
+            var toolbar = project.getService(SelectionFloatingToolbarController.class);
+            if (choice != null && toolbar.isEnabled() != choice) {
+                toolbar.setEnabled(choice);
+            } else {
+                context.callJavaScript("window.updateSelectionToolbarEnabled", Boolean.toString(toolbar.isEnabled()));
+            }
+        });
     }
 
     public void handleGetTaskCompletionNotificationEnabled() {

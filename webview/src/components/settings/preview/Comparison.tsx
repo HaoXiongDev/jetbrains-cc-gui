@@ -43,7 +43,7 @@ function Scene(props: SceneProps) {
     case 'ask': case 'done': case 'focus': case 'askSound': case 'doneSound': case 'quiet':
       return <AlertDemo {...props} />;
     case 'stream': case 'files': case 'usage': case 'title': case 'restore': case 'repo':
-    case 'status': case 'wall': case 'suggest': case 'enhance':
+    case 'status': case 'selectionToolbar': case 'wall': case 'suggest': case 'enhance':
       return <ChatDemo {...props} />;
     default: return <IntegrationDemo {...props} />;
   }

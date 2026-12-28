@@ -29,7 +29,8 @@ export function Line({ icon, children, detail, highlight }: {
   </div>;
 }
 
-export function Editor() {
+export function Editor({ selected = false }: { selected?: boolean }) {
+  const line = <><em>return</em> session.user</>;
   return <div className="sp-code"><em>function</em> <b>login</b>() {'{'}<br />
-    &nbsp;&nbsp;<em>return</em> session.user<br />{'}'}</div>;
+    &nbsp;&nbsp;{selected ? <mark>{line}</mark> : line}<br />{'}'}</div>;
 }

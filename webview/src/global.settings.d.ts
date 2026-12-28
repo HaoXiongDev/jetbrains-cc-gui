@@ -129,6 +129,7 @@ interface Window {
    */
   updateSessionGitRepositoryMatchingEnabled?: (json: string) => void;
   updateStatusBarWidgetEnabled?: (json: string) => void;
+  updateSelectionToolbarEnabled?: (value: string) => void;
 
   /**
    * Update task completion notification enabled state

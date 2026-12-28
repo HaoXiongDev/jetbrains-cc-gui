@@ -125,6 +125,12 @@ final class ProjectSettingsRoutes {
             case "set_status_bar_widget_enabled":
                 projectConfigHandler.handleSetStatusBarWidgetEnabled(content);
                 return true;
+            case "get_selection_toolbar_enabled":
+                projectConfigHandler.handleGetSelectionToolbarEnabled();
+                return true;
+            case "set_selection_toolbar_enabled":
+                projectConfigHandler.handleSetSelectionToolbarEnabled(content);
+                return true;
             case "get_task_completion_notification_enabled":
                 projectConfigHandler.handleGetTaskCompletionNotificationEnabled();
                 return true;

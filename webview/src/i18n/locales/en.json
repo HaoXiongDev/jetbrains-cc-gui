@@ -82,6 +82,16 @@
       "note": "Hiding the widget does not change either setting.",
       "keywords": "IDE status"
     },
+    "selectionToolbar": {
+      "name": "Show toolbar on code selection",
+      "hint": "Current project only",
+      "keywords": "floating toolbar quick actions editor selection",
+      "off": "Selected code stays highlighted without a toolbar.",
+      "on": "Select code to send a reference or ask CC GUI a question.",
+      "note": "This switch stays in sync with the same option in the CC GUI tool window menu.",
+      "send": "Send to CC GUI",
+      "ask": "Ask CC GUI"
+    },
     "wall": {
       "name": "Use IDE wallpaper",
       "off": "Chat uses the selected background color.",

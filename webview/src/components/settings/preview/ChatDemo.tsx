@@ -105,6 +105,13 @@ export function ChatDemo({ id, on }: SceneProps) {
       <div className="sp-border sp-flex"><Icon name="git-branch" />main
         <b className="sp-arrive">{on && 'GUI [Opus] {' + t('auto') + '}'}</b>UTF-8</div>
     </MockWindow>;
+    case 'selectionToolbar': return <MockWindow icon="file-code" title="auth.ts">
+      <Editor selected />
+      {on && <div className="sp-selection-tools sp-arrive">
+        <span><Icon name="send" size={13} />{t('selectionToolbar.send')}</span>
+        <span><Icon name="message-circle-question" size={13} />{t('selectionToolbar.ask')}</span>
+      </div>}
+    </MockWindow>;
     case 'wall': return <MockWindow title="CC GUI" icon="messages-square" variant={on ? 'sp-wall' : ''}>
       <div className="sp-msg">{t('ready')}</div><p>{t('yes')}</p>
     </MockWindow>;

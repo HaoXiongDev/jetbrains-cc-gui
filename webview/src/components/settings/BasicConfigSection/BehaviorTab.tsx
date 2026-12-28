@@ -10,6 +10,7 @@ import { NotificationSettingsGroup } from './NotificationSettingsGroup';
 import { HistoryLoadTimeoutSetting } from './HistoryLoadTimeoutSetting';
 import { DEFAULT_HISTORY_LOAD_TIMEOUT_SECONDS } from '../../../utils/historyLoadTimeout';
 import { MarkdownReviewSettings } from './MarkdownReviewSettings';
+import { SelectionToolbarSetting } from './SelectionToolbarSetting';
 
 export interface BehaviorTabProps {
   sendShortcut?: 'enter' | 'cmdEnter';
@@ -178,6 +179,7 @@ const BehaviorTab = ({
         <ToggleSetting id="batch" checked={editGroupCollapsedByDefault} onChange={onEditGroupCollapsedByDefaultChange} />
         <ToggleSetting id="commit" checked={commitGenerationEnabled} onChange={onCommitGenerationEnabledChange} />
         <ToggleSetting id="status" checked={statusBarWidgetEnabled} onChange={onStatusBarWidgetEnabledChange} />
+        <SelectionToolbarSetting />
       </SettingsGroup>
 
       <MarkdownReviewSettings />
